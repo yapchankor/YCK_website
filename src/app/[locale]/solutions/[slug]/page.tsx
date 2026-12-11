@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ShieldCheck, CheckCircle2, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import { conditionSlugs, ConditionSlug, conditionsData } from "@/data/conditions";
+import { conditionName, conditionSlugs, ConditionSlug, conditionsData } from "@/data/conditions";
 import { getConditionsContent } from "@/data/conditions-content";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { getSiteSettings } from "@/lib/sanity-queries";
@@ -62,6 +62,7 @@ export default async function SolutionDetail({
   const t = await getTranslations("Conditions");
   const tw = await getTranslations("WhatsApp");
   const title = t(`list.${slug}.title`);
+  const name = conditionName(title, locale);
   const desc = t(`list.${slug}.desc`);
   const conditionData = getConditionsContent(locale)[slug];
 
@@ -75,8 +76,8 @@ export default async function SolutionDetail({
   const finalMessage = overrideMessage 
     ? overrideMessage 
     : (customConditionMsg 
-        ? customConditionMsg.replace('{condition}', title)
-        : tw("conditionMessage", { condition: title }));
+        ? customConditionMsg.replace('{condition}', name)
+        : tw("conditionMessage", { condition: name }));
 
   const whatsappUrl = getWhatsAppUrl(finalMessage);
 
@@ -159,7 +160,7 @@ export default async function SolutionDetail({
             <div className="container mx-auto px-6">
               <div className="max-w-3xl mx-auto">
                 <h2 className="text-h3 text-brand-teal-deep mb-8">
-                  {t("whyDoesntImprove", { condition: title })}
+                  {t("whyDoesntImprove", { condition: name })}
                 </h2>
                 <p className="text-body text-brand-teal-deep/70">
                   {conditionData.whyNotImprove}

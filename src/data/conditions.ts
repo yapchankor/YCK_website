@@ -48,3 +48,17 @@ export const conditionsData: Record<ConditionSlug, { iconPath: string }> = {
   "chronic-pain": { iconPath: "/images/back_spine.png" },
   "sports-injury": { iconPath: "/images/hipsandlegs.png" }
 };
+
+/**
+ * Plain condition name for use inside sentences ("Ready to treat your knee pain?"),
+ * derived from the translated page title ("Knee Pain Therapy", "Terapi Sakit Lutut",
+ * "膝盖疼痛治疗") by dropping the treatment word.
+ */
+export function conditionName(title: string, locale: string) {
+  if (locale === "zh") return title.replace(/(治疗|疗法)$/, "");
+  const name =
+    locale === "ms"
+      ? title.replace(/^(terapi|rawatan)\s+/i, "")
+      : title.replace(/\s+(therapy|treatment)$/i, "");
+  return name.toLowerCase();
+}

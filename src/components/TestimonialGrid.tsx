@@ -17,7 +17,6 @@ const CATEGORY_IDS = [
   "neck-pain",
   "ankle-foot",
   "wrist-pain",
-  "sprained-ankle",
   "sports-injury",
   "post-surgery-rehab",
   "chronic-pain",
@@ -30,7 +29,6 @@ const SLUG_MAP: Record<string, string[]> = {
   "neck-pain": ["neck-pain"],
   "ankle-foot": ["sprained-ankle", "plantar-fasciitis"],
   "wrist-pain": ["wrist-pain"],
-  "sprained-ankle": ["sprained-ankle"],
   "sports-injury": ["sports-injury"],
   "post-surgery-rehab": ["post-surgery-rehab"],
   "chronic-pain": ["chronic-pain", "general"],
@@ -56,7 +54,9 @@ export function TestimonialGrid({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const filter = params.get("filter");
+    // "sprained-ankle" was a separate (duplicate) tab; it is now part of "ankle-foot".
+    const raw = params.get("filter");
+    const filter = raw === "sprained-ankle" ? "ankle-foot" : raw;
 
     if (filter && CATEGORY_IDS.includes(filter)) {
       window.setTimeout(() => setActiveCategory(filter), 0);
@@ -115,7 +115,7 @@ export function TestimonialGrid({
           <div className="flex items-center space-x-4 mb-8">
             <div className="h-px grow bg-brand-teal/10" />
             <h2 className="text-label text-brand-gold font-bold uppercase tracking-[0.2em] shrink-0">
-              FEATURED RECOVERY CASES
+              {t("featuredCases")}
             </h2>
             <div className="h-px grow bg-brand-teal/10" />
           </div>
@@ -188,7 +188,7 @@ export function TestimonialGrid({
           <div className="flex items-center space-x-4 mb-4">
             <div className="h-px grow bg-brand-teal/10" />
             <h2 className="text-label text-brand-gold font-bold uppercase tracking-[0.2em] shrink-0">
-              {t(`categories.${activeCategory}`)} — {allFiltered.length} Cases
+              {t("casesCount", { category: t(`categories.${activeCategory}`), count: allFiltered.length })}
             </h2>
             <div className="h-px grow bg-brand-teal/10" />
           </div>

@@ -1,9 +1,10 @@
 import { SanityTestimonial } from "@/lib/sanity-testimonials";
 import { PortableText } from "@portabletext/react";
 import { CheckCircle2, MapPin, Activity, ShieldCheck, ArrowRight } from "lucide-react";
-import { Link } from "@/i18n/routing";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 interface TestimonialFullStoryProps {
   testimonial: SanityTestimonial;
@@ -12,6 +13,8 @@ interface TestimonialFullStoryProps {
 export function TestimonialFullStory({ testimonial }: TestimonialFullStoryProps) {
   const { details, before, treatment, outcome, patientWords, relatedConditions, imageUrl, title } = testimonial;
 
+  const tHero = useTranslations("Hero");
+  const tw = useTranslations("WhatsApp");
   const hasPhases = (before && before.length > 0) || (treatment && treatment.length > 0) || (outcome && outcome.length > 0);
 
   return (
@@ -148,10 +151,10 @@ export function TestimonialFullStory({ testimonial }: TestimonialFullStoryProps)
       {/* CTA */}
       <div className="pt-16 text-center">
         <Button asChild size="lg" className="bg-brand-teal hover:bg-brand-teal-deep text-white rounded-full px-12 py-8 text-lg h-auto shadow-xl">
-          <Link href="/book" className="flex items-center space-x-3">
-            <span>Book Clinical Assessment</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+          <a href={getWhatsAppUrl(tw("defaultMessage"))} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3">
+            <span>{tHero("primaryCTA")}</span>
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </a>
         </Button>
       </div>
     </div>

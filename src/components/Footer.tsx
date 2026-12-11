@@ -12,6 +12,7 @@ export function Footer() {
   const tNav = useTranslations("Navigation");
   const tWhatsApp = useTranslations("WhatsApp");
   const tLegal = useTranslations("Legal");
+  const tBranches = useTranslations("Branches");
   
   const siteSettings = useSiteSettings();
   const locale = useLocale() as 'en' | 'ms' | 'zh';
@@ -81,10 +82,10 @@ export function Footer() {
             <div>
               <h4 className="text-label mb-8 text-brand-gold/80">{t("locationsTitle")}</h4>
               <ul className="space-y-4 text-sm font-medium text-white/70">
-                <li><FooterLink href="/locations/ampang">Ampang</FooterLink></li>
-                <li><FooterLink href="/locations/old-klang-road">Old Klang Road</FooterLink></li>
-                <li><FooterLink href="/locations/shah-alam">Shah Alam</FooterLink></li>
-                <li><FooterLink href="/locations/subang-jaya">Subang Jaya</FooterLink></li>
+                <li><FooterLink href="/locations/ampang">{tBranches("ampang.name")}</FooterLink></li>
+                <li><FooterLink href="/locations/old-klang-road">{tBranches("okr.name")}</FooterLink></li>
+                <li><FooterLink href="/locations/shah-alam">{tBranches("shahAlam.name")}</FooterLink></li>
+                <li><FooterLink href="/locations/subang-jaya">{tBranches("subangJaya.name")}</FooterLink></li>
               </ul>
             </div>
             <div>

@@ -227,7 +227,12 @@
     "article2_desc": "How managing localized inflammation is critical for long-term functional recovery.",
     "article3_cat": "PRACTICAL ADVISE",
     "article3_title": "Understanding Structural Drivers of Pain",
-    "article3_desc": "Moving beyond symptomatic relief to address the physical source of discomfort."
+    "article3_desc": "Moving beyond symptomatic relief to address the physical source of discomfort.",
+    "readArticle": "Read Article",
+    "empty": "No insights available at the moment. Please check back later.",
+    "backToInsights": "Back to Insights",
+    "keyTakeaways": "Key Takeaways",
+    "comingSoon": "Content is coming soon."
   },
   "FAQ": {
     "headline": "Frequently Asked Questions",
@@ -550,7 +555,9 @@
       "severe": "Severe Case",
       "moderate": "Moderate Case",
       "persistent": "Persistent Case"
-    }
+    },
+    "featuredCases": "Featured Recovery Cases",
+    "casesCount": "{category} — {count} Cases"
   },
   "Science": {
     "heroLabel": "Clinical Validation",
@@ -679,5 +686,25 @@
     },
     "legalDescription": "YAPCHANKOR Pain Treatment Centre legal information.",
     "lpTitle": "Proven Pain Relief Treatment"
+  },
+  "LocationPage": {
+    "backToLocations": "Back to Locations",
+    "tagline": "Professional Chronic Pain Treatment",
+    "locationDetails": "Location Details",
+    "address": "Address",
+    "phone": "Phone",
+    "hours": "Operating Hours",
+    "navigation": "Navigation",
+    "openWaze": "Open in Waze",
+    "googleMaps": "Google Maps",
+    "bookTitle": "Book an Appointment",
+    "bookText": "Ready to start your recovery? Schedule a professional assessment at our {branch} clinic today.",
+    "trustLine": "No Referral Needed • KKM Registered",
+    "meetOur": "Meet Our",
+    "specialists": "Specialists",
+    "specialistsText": "Our clinicians are experts in the Shaolin heritage method and modern musculoskeletal science.",
+    "bookAppointment": "Book Appointment",
+    "notFound": "Location Not Found",
+    "returnHome": "Return to homepage"
   }
 }

@@ -4,7 +4,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft, Calendar } from 'lucide-react';
 import Image from 'next/image';
 import { Metadata } from 'next';
@@ -43,6 +43,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
   const LOCALE_MAP: Record<string, string> = { en: 'en-MY', ms: 'ms-MY', zh: 'zh-MY' };
   const safeLocale = LOCALE_MAP[locale] ?? 'en-MY';
   const insight = await getInsightBySlug(slug);
+  const t = await getTranslations({ locale, namespace: 'Insights' });
 
   if (!insight) {
     notFound();
@@ -81,9 +82,8 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
               <Link 
                 href="/insights" 
                 className="inline-flex items-center text-brand-gold hover:text-white transition-colors mb-10 text-label"
-                aria-label="Back to Clinical Insights"
               >
-                <ArrowLeft size={14} className="mr-2" /> Back to Insights
+                <ArrowLeft size={14} className="mr-2" aria-hidden="true" /> {t('backToInsights')}
               </Link>
               <div className="text-label text-brand-gold/80 mb-6 gap-2 flex items-center">
                  <Calendar size={14} />
@@ -101,7 +101,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
               
               {/* AI Summary Block (AEO Optimization) */}
               <div className="bg-brand-bg/50 rounded-2xl p-6 sm:p-8 mb-12 border-l-4 border-brand-gold">
-                <h2 className="text-label mb-3">Key Takeaways</h2>
+                <h2 className="text-label mb-3">{t('keyTakeaways')}</h2>
                 <p className="text-body text-brand-teal-deep/80" itemProp="description">
                   {insight.snippet}
                 </p>
@@ -157,7 +157,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
                   {insight.content ? (
                     <PortableText value={insight.content} />
                   ) : (
-                    <p>Content is coming soon.</p>
+                    <p>{t('comingSoon')}</p>
                   )}
                 </div>
               )}

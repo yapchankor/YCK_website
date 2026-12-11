@@ -311,7 +311,12 @@
     "article2_desc": "Cara anda menguruskan keradangan setempat adalah penting untuk pemulihan fungsi jangka panjang.",
     "article3_cat": "Nasihat Praktikal",
     "article3_title": "Memahami Pemacu Struktur Kesakitan Anda",
-    "article3_desc": "Melepasi kelegaan simptom untuk menangani punca fizikal yang menyumbang kepada ketidakselesaan."
+    "article3_desc": "Melepasi kelegaan simptom untuk menangani punca fizikal yang menyumbang kepada ketidakselesaan.",
+    "readArticle": "Baca Artikel",
+    "empty": "Tiada artikel buat masa ini. Sila semak semula kemudian.",
+    "backToInsights": "Kembali ke Wawasan",
+    "keyTakeaways": "Perkara Utama",
+    "comingSoon": "Kandungan akan datang tidak lama lagi."
   },
   "FAQ": {
     "headline": "FAQ",
@@ -636,7 +641,9 @@
       "severe": "Kes Teruk",
       "moderate": "Kes Sederhana",
       "persistent": "Kes Berterusan"
-    }
+    },
+    "featuredCases": "Kes Pemulihan Pilihan",
+    "casesCount": "{category} — {count} Kes"
   },
   "Science": {
     "heroLabel": "Validasi Klinikal",
@@ -681,5 +688,25 @@
     },
     "legalDescription": "Maklumat undang-undang YAPCHANKOR Pain Treatment Centre.",
     "lpTitle": "Rawatan Pelepasan Sakit Terbukti"
+  },
+  "LocationPage": {
+    "backToLocations": "Kembali ke Lokasi",
+    "tagline": "Rawatan Sakit Kronik Profesional",
+    "locationDetails": "Butiran Lokasi",
+    "address": "Alamat",
+    "phone": "Telefon",
+    "hours": "Waktu Operasi",
+    "navigation": "Navigasi",
+    "openWaze": "Buka di Waze",
+    "googleMaps": "Google Maps",
+    "bookTitle": "Tempah Janji Temu",
+    "bookText": "Sedia untuk memulakan pemulihan anda? Jadualkan penilaian profesional di klinik {branch} kami hari ini.",
+    "trustLine": "Tiada Rujukan Diperlukan • Berdaftar KKM",
+    "meetOur": "Kenali",
+    "specialists": "Pakar Kami",
+    "specialistsText": "Klinisian kami pakar dalam kaedah warisan Shaolin dan sains muskuloskeletal moden.",
+    "bookAppointment": "Tempah Janji Temu",
+    "notFound": "Lokasi Tidak Dijumpai",
+    "returnHome": "Kembali ke laman utama"
   }
 }

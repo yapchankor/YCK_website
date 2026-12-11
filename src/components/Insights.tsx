@@ -109,7 +109,7 @@ export function Insights({ latestInsights }: { latestInsights?: Insight[] }) {
                   {article.description}
                 </p>
                 <div className="mt-auto flex items-center text-label group-hover:gap-2 transition-all">
-                  <span>Read Article</span>
+                  <span>{t("readArticle")}</span>
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </div>
               </motion.div>

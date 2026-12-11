@@ -311,7 +311,12 @@
     "article2_desc": "如何管理局部炎症对于长期的功能恢复至关重要。",
     "article3_cat": "实用建议",
     "article3_title": "了解疼痛的结构性驱动因素",
-    "article3_desc": "超越症状缓解，解决导致不适的物理根源。"
+    "article3_desc": "超越症状缓解，解决导致不适的物理根源。",
+    "readArticle": "阅读文章",
+    "empty": "暂时没有文章，请稍后再来查看。",
+    "backToInsights": "返回文章列表",
+    "keyTakeaways": "重点摘要",
+    "comingSoon": "内容即将推出。"
   },
   "FAQ": {
     "headline": "常见问题",
@@ -634,7 +639,9 @@
       "severe": "严重病例",
       "moderate": "中度病例",
       "persistent": "持续性病例"
-    }
+    },
+    "featuredCases": "精选康复案例",
+    "casesCount": "{category} — {count} 个案例"
   },
   "Science": {
     "heroLabel": "临床验证",
@@ -679,5 +686,25 @@
     },
     "legalDescription": "YAPCHANKOR 疼痛治疗中心法律信息。",
     "lpTitle": "经验证的止痛疗法"
+  },
+  "LocationPage": {
+    "backToLocations": "返回分院列表",
+    "tagline": "专业慢性疼痛治疗",
+    "locationDetails": "分院信息",
+    "address": "地址",
+    "phone": "电话",
+    "hours": "营业时间",
+    "navigation": "导航",
+    "openWaze": "在 Waze 中打开",
+    "googleMaps": "Google 地图",
+    "bookTitle": "预约就诊",
+    "bookText": "准备好开始康复了吗？立即预约我们{branch}诊所的专业评估。",
+    "trustLine": "无需转介 • KKM 注册",
+    "meetOur": "认识我们的",
+    "specialists": "专业团队",
+    "specialistsText": "我们的临床人员精通少林传承疗法与现代肌肉骨骼科学。",
+    "bookAppointment": "预约",
+    "notFound": "未找到该分院",
+    "returnHome": "返回主页"
   }
 }

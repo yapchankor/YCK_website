@@ -41,7 +41,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
 
           {insights.length === 0 ? (
             <div className="text-center py-20 bg-white rounded-4xl border border-brand-teal/10 shadow-sm">
-              <p className="text-body text-brand-teal-deep/70">No insights available at the moment. Please check back later.</p>
+              <p className="text-body text-brand-teal-deep/70">{t("empty")}</p>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -72,7 +72,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
                       {insight.snippet}
                     </p>
                     <div className="text-label text-brand-teal mt-auto group-hover:text-brand-teal-deep transition-colors flex items-center">
-                      Read Article <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                      {t("readArticle")} <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>
