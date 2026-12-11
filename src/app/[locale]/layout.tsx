@@ -12,7 +12,7 @@ import { Analytics } from '@vercel/analytics/next';
 
 import { routing } from "@/i18n/routing";
 import { BRANCH_SLUGS, SITE_URL, type BranchId } from "@/lib/site";
-import { ORGANIZATION_ID, branchSchemaId } from "@/lib/branch-schema";
+import { BRANCH_FACTS, ORGANIZATION_ID, branchSchemaId } from "@/lib/branch-schema";
 import { jsonLd } from "@/lib/seo";
 
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
@@ -116,6 +116,16 @@ export default async function RootLayout({
     "name": "YAPCHANKOR Pain Treatment Centre",
     "url": SITE_URL,
     "logo": `${SITE_URL}/images/logo/main_logo.webp`,
+    // Headquarters = the Old Klang Road branch.
+    "telephone": BRANCH_FACTS.okr.telephone,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "KS-3 Taman Evergreen, Batu 4, Jalan Klang Lama",
+      "addressLocality": BRANCH_FACTS.okr.locality,
+      "addressRegion": BRANCH_FACTS.okr.region,
+      "postalCode": BRANCH_FACTS.okr.postalCode,
+      "addressCountry": "MY"
+    },
     "department": (Object.keys(BRANCH_SLUGS) as BranchId[]).map((id) => ({ "@id": branchSchemaId(id) })),
     "description": "Specialists in chronic pain resolution using Shaolin-based physiotherapy and proprietary clinical formulations since 1979.",
     "medicalSpecialty": [
