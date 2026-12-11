@@ -2,41 +2,41 @@
 
 > YAPCHANKOR is a Malaysian pain treatment and physiotherapy provider established in 1979. Its clinical approach combines hands-on physiotherapy, structured rehabilitation, and proprietary herbal formulations rooted in Shaolin injury medicine.
 
-Official website: https://yapchankor.com/
-English: https://yapchankor.com/en
-Bahasa Malaysia: https://yapchankor.com/ms
-Chinese: https://yapchankor.com/zh
+Official website: https://www.yapchankor.com/
+English: https://www.yapchankor.com/en
+Bahasa Malaysia: https://www.yapchankor.com/ms
+Chinese: https://www.yapchankor.com/zh
 
 ## Core information
 
-- The YAPCHANKOR Method: https://yapchankor.com/en/method
-- Clinical formulations and research: https://yapchankor.com/en/formulations
-- Conditions treated: https://yapchankor.com/en/conditions
-- Patient recovery stories: https://yapchankor.com/en/testimonials
-- Clinical insights: https://yapchankor.com/en/insights
-- Frequently asked questions: https://yapchankor.com/en#faq
+- The YAPCHANKOR Method: https://www.yapchankor.com/en/method
+- Clinical formulations and research: https://www.yapchankor.com/en/formulations
+- Conditions treated: https://www.yapchankor.com/en/conditions
+- Patient recovery stories: https://www.yapchankor.com/en/testimonials
+- Clinical insights: https://www.yapchankor.com/en/insights
+- Frequently asked questions: https://www.yapchankor.com/en#faq
 
 ## Conditions and services
 
-- Back pain: https://yapchankor.com/en/conditions/back-pain
-- Lower back pain: https://yapchankor.com/en/conditions/lower-back-pain
-- Slipped disc: https://yapchankor.com/en/conditions/slipped-disc
-- Sciatica: https://yapchankor.com/en/conditions/sciatica
-- Knee pain: https://yapchankor.com/en/conditions/knee-pain
-- Knee osteoarthritis: https://yapchankor.com/en/conditions/osteoarthritis-knee
-- Frozen shoulder: https://yapchankor.com/en/conditions/frozen-shoulder
-- Shoulder pain: https://yapchankor.com/en/conditions/shoulder-pain
-- Neck pain: https://yapchankor.com/en/conditions/neck-pain
-- Sports injury treatment: https://yapchankor.com/en/solutions/sports-injury
-- Chronic pain treatment: https://yapchankor.com/en/solutions/chronic-pain
-- Post-surgery rehabilitation: https://yapchankor.com/en/solutions/post-surgery-rehab
+- Back pain: https://www.yapchankor.com/en/conditions/back-pain
+- Lower back pain: https://www.yapchankor.com/en/conditions/lower-back-pain
+- Slipped disc: https://www.yapchankor.com/en/conditions/slipped-disc
+- Sciatica: https://www.yapchankor.com/en/conditions/sciatica
+- Knee pain: https://www.yapchankor.com/en/conditions/knee-pain
+- Knee osteoarthritis: https://www.yapchankor.com/en/conditions/osteoarthritis-knee
+- Frozen shoulder: https://www.yapchankor.com/en/conditions/frozen-shoulder
+- Shoulder pain: https://www.yapchankor.com/en/conditions/shoulder-pain
+- Neck pain: https://www.yapchankor.com/en/conditions/neck-pain
+- Sports injury treatment: https://www.yapchankor.com/en/solutions/sports-injury
+- Chronic pain treatment: https://www.yapchankor.com/en/solutions/chronic-pain
+- Post-surgery rehabilitation: https://www.yapchankor.com/en/solutions/post-surgery-rehab
 
 ## Clinic locations
 
-- Ampang: https://yapchankor.com/en/locations/ampang
-- Old Klang Road: https://yapchankor.com/en/locations/old-klang-road
-- Shah Alam: https://yapchankor.com/en/locations/shah-alam
-- Subang Jaya: https://yapchankor.com/en/locations/subang-jaya
+- Ampang: https://www.yapchankor.com/en/locations/ampang
+- Old Klang Road: https://www.yapchankor.com/en/locations/old-klang-road
+- Shah Alam: https://www.yapchankor.com/en/locations/shah-alam
+- Subang Jaya: https://www.yapchankor.com/en/locations/subang-jaya
 
 ## Key facts
 
@@ -53,5 +53,5 @@ Medical information on this website is educational and is not a substitute for p
 
 ## Crawling
 
-- Sitemap: https://yapchankor.com/sitemap.xml
-- Robots: https://yapchankor.com/robots.txt
+- Sitemap: https://www.yapchankor.com/sitemap.xml
+- Robots: https://www.yapchankor.com/robots.txt

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata, stripBrandSuffix } from "@/lib/seo";
 import { LandingHeader } from "@/components/LandingHeader";
 import { LandingFooter } from "@/components/LandingFooter";
 import { FloatingContactPanel } from "@/components/FloatingContactPanel";
@@ -24,18 +25,24 @@ export async function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const page = await getLandingPageBySlug(slug);
   
   if (!page) {
     return { title: 'Page Not Found' };
   }
 
-  return {
-    title: page.seoTitle || page.internalName,
-    description: page.seoDescription || "",
-  };
+  // Paid-ad landing pages are kept out of search results. Never fall back to
+  // `internalName`: it is the editor's label (e.g. "Knee Pain Ad May 26").
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({
+    locale,
+    path: `/lp/${slug}`,
+    title: page.seoTitle ? stripBrandSuffix(page.seoTitle) : t("lpTitle"),
+    description: page.seoDescription || undefined,
+    noindex: true,
+  });
 }
 
 export default async function DynamicLandingPage({

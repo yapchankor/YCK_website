@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: "Our Method | Ancient Shaolin Medicine & Modern Physiotherapy",
-  description: "Learn how YAPCHANKOR combines centuries-old Shaolin injury medicine with modern physiotherapy to resolve chronic pain without surgery.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "/method", title: t("methodTitle"), description: t("methodDescription") });
+}
 
 export default function MethodLayout({
   children,

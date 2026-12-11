@@ -5,4 +5,4 @@ Disallow: /en/admin/
 Disallow: /ms/admin/
 Disallow: /zh/admin/
 
-Sitemap: https://yapchankor.com/sitemap.xml
+Sitemap: https://www.yapchankor.com/sitemap.xml

@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import { conditionSlugs, ConditionSlug, conditionsData } from "@/data/conditions";
+import { conditionSlugs, conditionPageSlugs, ConditionSlug, conditionsData } from "@/data/conditions";
 import { getConditionsContent } from "@/data/conditions-content";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { getSiteSettings } from "@/lib/sanity-queries";
 import { ConditionTestimonials } from "@/components/ConditionTestimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedConditions } from "@/components/RelatedConditions";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -21,11 +22,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!conditionSlugs.includes(slug as ConditionSlug)) return {};
   
   const t = await getTranslations({ locale, namespace: "Conditions" });
-  
-  return {
-    title: `${t(`list.${slug}.title`)} | Treatment in Malaysia`,
+  const tm = await getTranslations({ locale, namespace: "Metadata" });
+
+  return pageMetadata({
+    locale,
+    path: `/conditions/${slug}`,
+    title: `${t(`list.${slug}.title`)} | ${tm("conditionSuffix")}`,
     description: t(`list.${slug}.desc`),
-  };
+  });
 }
 
 export function generateStaticParams() {
@@ -33,7 +37,7 @@ export function generateStaticParams() {
   const params: { locale: string, slug: string }[] = [];
   
   for (const locale of locales) {
-    for (const slug of conditionSlugs) {
+    for (const slug of conditionPageSlugs) {
       params.push({ locale, slug });
     }
   }

@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { TestimonialGrid } from "@/components/TestimonialGrid";
 import { TestimonialHero } from "@/components/TestimonialHero";
 import { getFeaturedTestimonials, getStaticTestimonials, getTestimonialImageOverrides } from "@/lib/sanity-testimonials";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -11,10 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Testimonials" });
   
-  return {
-    title: `${t("title")} | YAP_CHAN_KOR Pain Treatment`,
-    description: t("subtitle"),
-  };
+  return pageMetadata({ locale, path: "/testimonials", title: t("title"), description: t("subtitle") });
 }
 
 export default async function TestimonialsPage({

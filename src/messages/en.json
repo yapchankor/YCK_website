@@ -662,5 +662,22 @@
       "whatsappTag": "Need Help? Chat with us",
       "closeForm": "Close form"
     }
+  },
+  "Metadata": {
+    "homeTitle": "YAPCHANKOR | Shaolin-Based Physiotherapy & Chronic Pain Treatment",
+    "homeDescription": "Experience the Shaolin heritage method for chronic pain. We treat back pain, knee osteoarthritis, frozen shoulder and more at 4 clinics in the Klang Valley, since 1979.",
+    "conditionSuffix": "Treatment in Malaysia",
+    "solutionSuffix": "Specialty Care Malaysia",
+    "methodTitle": "Our Method: Shaolin Injury Medicine & Modern Physiotherapy",
+    "methodDescription": "Learn how YAPCHANKOR combines Shaolin injury medicine with modern physiotherapy to resolve chronic pain without surgery.",
+    "locationTitle": "{branch} Branch | Pain Treatment & Physiotherapy",
+    "locationDescription": {
+      "ampang": "Pain treatment and physiotherapy at Ampang Waterfront (Jalan AWF 1), Ampang, Selangor. Back, knee, shoulder and sports injuries treated with the Shaolin-based YAPCHANKOR method.",
+      "okr": "YAPCHANKOR headquarters at Taman Evergreen, Batu 4 Jalan Klang Lama, Kuala Lumpur. Chronic pain treatment and physiotherapy, open weekdays until 8pm.",
+      "shahAlam": "Pain treatment and physiotherapy in Seksyen 13, Shah Alam (Jalan Bola Tampar 13/14). Back, knee, shoulder and sports injuries treated with the Shaolin-based YAPCHANKOR method.",
+      "subangJaya": "Pain treatment and physiotherapy at Subang Square Business Centre, SS15 Subang Jaya (ground floor, West Wing). Back, knee, shoulder and sports injuries treated with the YAPCHANKOR method."
+    },
+    "legalDescription": "YAPCHANKOR Pain Treatment Centre legal information.",
+    "lpTitle": "Proven Pain Relief Treatment"
   }
 }

@@ -1,33 +1,15 @@
+import { notFound } from "next/navigation";
 import { getPhysiotherapists } from "@/lib/sanity-queries";
+import { BRANCH_ID_BY_SLUG, BRANCH_SLUGS, LOCALES } from "@/lib/site";
 import LocationClientPage from "./LocationClientPage";
 
 export const revalidate = 86400;
 
-const locationSlugs = [
-  "ampang",
-  "old-klang-road",
-  "shah-alam",
-  "subang-jaya",
-  "okr",
-  "shahAlam",
-  "subangJaya",
-];
-
-const locationSlugMap: Record<string, string> = {
-  "ampang": "ampang",
-  "old-klang-road": "okr",
-  "shah-alam": "shahAlam",
-  "subang-jaya": "subangJaya",
-  "okr": "okr",
-  "shahAlam": "shahAlam",
-  "subangJaya": "subangJaya",
-};
-
+// Only the canonical hyphenated slugs are built. Legacy ids (okr, shahAlam,
+// subangJaya) are 308-redirected to these in next.config.ts.
 export function generateStaticParams() {
-  const locales = ["en", "ms", "zh"];
-
-  return locales.flatMap((locale) =>
-    locationSlugs.map((slug) => ({ locale, slug }))
+  return LOCALES.flatMap((locale) =>
+    Object.values(BRANCH_SLUGS).map((slug) => ({ locale, slug }))
   );
 }
 
@@ -37,7 +19,9 @@ export default async function LocationPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const branchId = locationSlugMap[slug] || slug;
+  const branchId = BRANCH_ID_BY_SLUG[slug];
+  if (!branchId) notFound();
+
   const sanityPhysios = await getPhysiotherapists();
 
   return <LocationClientPage branchId={branchId} sanityPhysios={sanityPhysios} />;

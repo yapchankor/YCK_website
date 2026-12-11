@@ -13,6 +13,7 @@ import { getSiteSettings } from "@/lib/sanity-queries";
 import { ConditionTestimonials } from "@/components/ConditionTestimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedConditions } from "@/components/RelatedConditions";
+import { pageMetadata } from "@/lib/seo";
 
 const SOLUTION_SLUGS = ["sports-injury", "post-surgery-rehab", "chronic-pain"];
 
@@ -23,11 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!SOLUTION_SLUGS.includes(slug)) return {};
   
   const t = await getTranslations({ locale, namespace: "Conditions" });
-  
-  return {
-    title: `${t(`list.${slug}.title`)} | Specialty Clinic Malaysia`,
+  const tm = await getTranslations({ locale, namespace: "Metadata" });
+
+  return pageMetadata({
+    locale,
+    path: `/solutions/${slug}`,
+    title: `${t(`list.${slug}.title`)} | ${tm("solutionSuffix")}`,
     description: t(`list.${slug}.desc`),
-  };
+  });
 }
 
 export function generateStaticParams() {

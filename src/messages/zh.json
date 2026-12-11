@@ -662,5 +662,22 @@
     "step3Title": "组织再生",
     "step3Text": "通过管理炎症，草药贴剂为自然组织修复创造了最佳环境。",
     "conclusion": "这一验证确认了我们在诊所观察了几十年的事实：YAPCHANKOR 草药贴剂是肌肉骨骼康复的一种强大、非侵入性的解决方案。"
+  },
+  "Metadata": {
+    "homeTitle": "YAPCHANKOR | 少林伤科物理治疗与慢性疼痛治疗",
+    "homeDescription": "以少林伤科传承疗法解决慢性疼痛。自1979年起，我们在巴生谷4家诊所治疗腰背痛、膝关节骨性关节炎、肩周炎等问题。",
+    "conditionSuffix": "马来西亚治疗",
+    "solutionSuffix": "马来西亚专项护理",
+    "methodTitle": "我们的疗法：少林伤科医学与现代物理治疗",
+    "methodDescription": "了解 YAPCHANKOR 如何结合少林伤科医学与现代物理治疗，在无需手术的情况下解决慢性疼痛。",
+    "locationTitle": "{branch}分院 | 疼痛治疗与物理治疗",
+    "locationDescription": {
+      "ampang": "位于安邦 Ampang Waterfront（Jalan AWF 1）的疼痛治疗与物理治疗中心。以少林伤科为基础的 YAPCHANKOR 疗法，治疗腰背、膝盖、肩膀疼痛及运动损伤。",
+      "okr": "YAPCHANKOR 总部，位于吉隆坡旧巴生路4英里 Taman Evergreen。提供慢性疼痛治疗与物理治疗，平日营业至晚上8点。",
+      "shahAlam": "位于莎阿南第13区（Jalan Bola Tampar 13/14）的疼痛治疗与物理治疗中心。以少林伤科为基础的 YAPCHANKOR 疗法，治疗腰背、膝盖、肩膀疼痛及运动损伤。",
+      "subangJaya": "位于梳邦再也 SS15 Subang Square Business Centre（底楼 West Wing）的疼痛治疗与物理治疗中心。以 YAPCHANKOR 疗法治疗腰背、膝盖、肩膀疼痛及运动损伤。"
+    },
+    "legalDescription": "YAPCHANKOR 疼痛治疗中心法律信息。",
+    "lpTitle": "经验证的止痛疗法"
   }
 }

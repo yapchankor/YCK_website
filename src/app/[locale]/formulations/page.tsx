@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import Image from "next/image";
 import { Check, Shield, Zap, Microscope, Activity, FlaskConical } from "lucide-react";
 import { FinalCTA } from "@/components/FinalCTA";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -11,10 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Science" });
   
-  return {
-    title: `${t("heroTitle")} | YAPCHANKOR Clinical Science`,
-    description: t("heroSubtitle"),
-  };
+  return pageMetadata({ locale, path: "/formulations", title: t("heroTitle"), description: t("heroSubtitle") });
 }
 
 export default async function SciencePage({

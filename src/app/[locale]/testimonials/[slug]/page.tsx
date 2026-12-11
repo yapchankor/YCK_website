@@ -8,6 +8,7 @@ import { Link } from "@/i18n/routing";
 import { ArrowLeft } from "lucide-react";
 import { Metadata } from "next";
 import { routing } from "@/i18n/routing";
+import { pageMetadata, stripBrandSuffix } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -25,15 +26,19 @@ export async function generateMetadata({
 }: { 
   params: Promise<{ locale: string; slug: string }> 
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const testimonial = await getTestimonialBySlug(slug);
   
   if (!testimonial) return { title: "Testimonial Not Found" };
 
-  return {
-    title: `${testimonial.title} | YAPCHANKOR Recovery Stories`,
+  // Stories exist only in English: /ms and /zh copies canonicalise to /en.
+  return pageMetadata({
+    locale,
+    path: `/testimonials/${slug}`,
+    title: stripBrandSuffix(testimonial.title),
     description: testimonial.summary || testimonial.quote || `Recovery story for ${testimonial.details?.conditionTag || 'condition'}.`,
-  };
+    englishOnly: true,
+  });
 }
 
 export default async function TestimonialPage({

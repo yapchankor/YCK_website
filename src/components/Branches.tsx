@@ -7,6 +7,7 @@ import Script from "next/script";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { getWebsiteImages } from "@/lib/sanity-queries";
 import { urlForImage } from "@/sanity/lib/image";
+import { BRANCH_SLUGS, type BranchId } from "@/lib/site";
 
 export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = {}) {
   const t = await getTranslations("Branches");
@@ -190,7 +191,7 @@ function BranchCard({ id, name, address, phone, hours, wazeUrl, googleMapsUrl, i
             <WhatsAppBranchButton branchName={name} ctaBook={ctaBook} index={index} hideLinks={hideLinks} />
           {!hideLinks && (
             <Link 
-              href={`/locations/${id}`}
+              href={`/locations/${BRANCH_SLUGS[id as BranchId]}`}
               className="w-full py-2 text-label flex items-center justify-center space-x-2 text-white/60 hover:text-white transition-colors"
             >
               <span>{ctaView}</span>

@@ -11,6 +11,8 @@ import Script from "next/script";
 import { Analytics } from '@vercel/analytics/next';
 
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
+import { jsonLd } from "@/lib/seo";
 
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -48,7 +50,7 @@ const gotham = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yapchankor.com"),
+  metadataBase: new URL(SITE_URL),
   applicationName: "YAPCHANKOR",
   title: {
     template: "%s | YAPCHANKOR",
@@ -57,17 +59,10 @@ export const metadata: Metadata = {
   description: "YAPCHANKOR specializes in chronic pain resolution using the Shaolin injury medicine method, proprietary clinical formulations, and integrative rehabilitation.",
   creator: "YAPCHANKOR",
   publisher: "YAPCHANKOR",
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en": "/en",
-      "ms": "/ms",
-      "zh": "/zh",
-    },
-  },
+  // Canonical/hreflang are set per page via pageMetadata() in src/lib/seo.ts.
+  // Never set `alternates` here: child pages would inherit a homepage canonical.
   openGraph: {
     type: "website",
-    url: "/en",
     siteName: "YAPCHANKOR",
     title: "YAPCHANKOR | Premium Pain Treatment & Physiotherapy Since 1979",
     description: "Chronic pain treatment combining Shaolin injury medicine, proprietary clinical formulations, and modern rehabilitation since 1979.",
@@ -117,7 +112,7 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "name": "YAPCHANKOR Pain Treatment Centre",
-    "url": "https://yapchankor.com",
+    "url": SITE_URL,
     "description": "Specialists in chronic pain resolution using Shaolin-based physiotherapy and proprietary clinical formulations since 1979.",
     "medicalSpecialty": [
       "Physiotherapy",
@@ -198,7 +193,7 @@ export default async function RootLayout({
         )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalClinicJsonLd) }}
+          dangerouslySetInnerHTML={jsonLd(medicalClinicJsonLd)}
         />
         <SiteSettingsProvider settings={siteSettings}>
           <NextIntlClientProvider messages={messages} locale={locale}>

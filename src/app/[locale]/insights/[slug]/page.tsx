@@ -9,16 +9,22 @@ import { ArrowLeft, Calendar } from 'lucide-react';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
+import { jsonLd, pageMetadata, stripBrandSuffix } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const insight = await getInsightBySlug(slug);
   if (!insight) return { title: 'Not Found' };
-  
-  return {
-    title: `${insight.title} | YAPCHANKOR Insights`,
+
+  // Articles exist only in English: /ms and /zh copies canonicalise to /en.
+  return pageMetadata({
+    locale,
+    path: `/insights/${slug}`,
+    title: stripBrandSuffix(insight.title),
     description: insight.snippet,
-  };
+    englishOnly: true,
+  });
 }
 
 export const revalidate = 86400; // Cache and statically regenerate the detail pages hourly
@@ -47,14 +53,14 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
     "@type": "MedicalWebPage",
     "headline": insight.title,
     "description": insight.snippet,
-    "url": `https://yapchankor.com/${locale}/insights/${insight.slug}`,
+    "url": `${SITE_URL}/en/insights/${insight.slug}`,
     "datePublished": insight.pubDate,
     "publisher": {
       "@type": "MedicalClinic",
       "name": "YAPCHANKOR Pain Treatment Centre",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://yapchankor.com/logo.png"
+        "url": `${SITE_URL}/images/logo/main_logo.webp`
       }
     }
   };
@@ -67,7 +73,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
         <article className="pb-32" itemScope itemType="https://schema.org/MedicalWebPage">
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+            dangerouslySetInnerHTML={jsonLd(articleJsonLd)}
           />
           {/* Header Section */}
           <div className="bg-brand-teal-deep text-white pt-24 pb-32 relative overflow-hidden">

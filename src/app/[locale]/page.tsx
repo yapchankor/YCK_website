@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Branches } from "@/components/Branches";
@@ -15,10 +16,11 @@ import { ScientificProof } from "@/components/ScientificProof";
 import { Compatibility } from "@/components/Compatibility";
 import { ClinicalResults } from "@/components/ClinicalResults";
 
-export const metadata: Metadata = {
-  title: "Shaolin-Based Physiotherapy & Chronic Pain Treatment",
-  description: "Experience the unique Shaolin heritage method for chronic pain resolution. We treat back pain, knee osteoarthritis, frozen shoulder, and more since 1979.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "", title: t("homeTitle"), description: t("homeDescription"), absoluteTitle: true });
+}
 
 export const revalidate = 86400; // Cache and statically regenerate the homepage every hour
 

@@ -48,6 +48,17 @@ const nextConfig: NextConfig = {
       { source: '/en/conditions/chronic-pain', destination: '/en/solutions/chronic-pain', permanent: true },
       { source: '/ms/conditions/chronic-pain', destination: '/ms/solutions/chronic-pain', permanent: true },
       { source: '/zh/conditions/chronic-pain', destination: '/zh/solutions/chronic-pain', permanent: true },
+
+      { source: '/:locale(en|ms|zh)/conditions/sports-injury', destination: '/:locale/solutions/sports-injury', permanent: true },
+      { source: '/:locale(en|ms|zh)/conditions/post-surgery-rehab', destination: '/:locale/solutions/post-surgery-rehab', permanent: true },
+
+      // Location pages: one canonical hyphenated slug per branch
+      { source: '/:locale(en|ms|zh)/locations/okr', destination: '/:locale/locations/old-klang-road', permanent: true },
+      { source: '/:locale(en|ms|zh)/locations/shahAlam', destination: '/:locale/locations/shah-alam', permanent: true },
+      { source: '/:locale(en|ms|zh)/locations/subangJaya', destination: '/:locale/locations/subang-jaya', permanent: true },
+      { source: '/locations/okr', destination: '/en/locations/old-klang-road', permanent: true },
+      { source: '/locations/shahAlam', destination: '/en/locations/shah-alam', permanent: true },
+      { source: '/locations/subangJaya', destination: '/en/locations/subang-jaya', permanent: true },
     ];
   }
 };

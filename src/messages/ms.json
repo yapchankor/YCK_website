@@ -664,5 +664,22 @@
     "step3Title": "Regenerasi Tisu",
     "step3Text": "Dengan menguruskan keradangan, tampalan herba mewujudkan persekitaran yang optimum untuk pembaikan tisu semula jadi.",
     "conclusion": "Validasi ini mengesahkan apa yang telah kami lihat di klinik kami selama berdekad-dekad: tampalan herba YAPCHANKOR adalah penyelesaian yang berkuasa dan tidak invasif untuk pemulihan muskuloskeletal."
+  },
+  "Metadata": {
+    "homeTitle": "YAPCHANKOR | Fisioterapi Berasaskan Shaolin & Rawatan Sakit Kronik",
+    "homeDescription": "Kaedah warisan Shaolin untuk sakit kronik. Kami merawat sakit belakang, osteoartritis lutut, bahu beku dan banyak lagi di 4 klinik di Lembah Klang sejak 1979.",
+    "conditionSuffix": "Rawatan di Malaysia",
+    "solutionSuffix": "Rawatan Khusus Malaysia",
+    "methodTitle": "Kaedah Kami: Perubatan Kecederaan Shaolin & Fisioterapi Moden",
+    "methodDescription": "Ketahui bagaimana YAPCHANKOR menggabungkan perubatan kecederaan Shaolin dengan fisioterapi moden untuk merawat sakit kronik tanpa pembedahan.",
+    "locationTitle": "Cawangan {branch} | Rawatan Sakit & Fisioterapi",
+    "locationDescription": {
+      "ampang": "Rawatan sakit dan fisioterapi di Ampang Waterfront (Jalan AWF 1), Ampang, Selangor. Sakit belakang, lutut, bahu dan kecederaan sukan dirawat dengan kaedah YAPCHANKOR berasaskan Shaolin.",
+      "okr": "Ibu pejabat YAPCHANKOR di Taman Evergreen, Batu 4 Jalan Klang Lama, Kuala Lumpur. Rawatan sakit kronik dan fisioterapi, dibuka hingga 8 malam pada hari bekerja.",
+      "shahAlam": "Rawatan sakit dan fisioterapi di Seksyen 13, Shah Alam (Jalan Bola Tampar 13/14). Sakit belakang, lutut, bahu dan kecederaan sukan dirawat dengan kaedah YAPCHANKOR berasaskan Shaolin.",
+      "subangJaya": "Rawatan sakit dan fisioterapi di Subang Square Business Centre, SS15 Subang Jaya (tingkat bawah, West Wing). Sakit belakang, lutut, bahu dan kecederaan sukan dirawat dengan kaedah YAPCHANKOR."
+    },
+    "legalDescription": "Maklumat undang-undang YAPCHANKOR Pain Treatment Centre.",
+    "lpTitle": "Rawatan Pelepasan Sakit Terbukti"
   }
 }

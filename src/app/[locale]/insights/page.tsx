@@ -6,11 +6,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowRight, Calendar } from 'lucide-react';
 import Image from 'next/image';
 import { Metadata } from 'next';
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: 'Insights & Articles | YAPCHANKOR Pain Clinic',
-  description: 'Clinical insights on chronic pain, rehabilitation, and injury management from YAPCHANKOR.'
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Insights" });
+  return pageMetadata({ locale, path: "/insights", title: t("headline"), description: t("description") });
+}
 
 export const revalidate = 86400; // 1-hour Incremental Static Regeneration cache
 

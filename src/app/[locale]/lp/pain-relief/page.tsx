@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { LandingHeader } from "@/components/LandingHeader";
 import { Hero } from "@/components/Hero";
 import { Branches } from "@/components/Branches";
@@ -20,11 +21,18 @@ import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { getSiteSettings } from "@/lib/sanity-queries";
 
 
-export const metadata: Metadata = {
-  title: "Proven Pain Relief Treatment | YAPCHANKOR",
-  description:
-    "Specialized clinical care for chronic muscle and joint pain using Shaolin injury medicine and modern physiotherapy. Book your clinical assessment today.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({
+    locale,
+    path: "/lp/pain-relief",
+    title: t("lpTitle"),
+    description:
+      "Specialized clinical care for chronic muscle and joint pain using Shaolin injury medicine and modern physiotherapy. Book your clinical assessment today.",
+    noindex: true,
+  });
+}
 
 export const revalidate = 86400;
 

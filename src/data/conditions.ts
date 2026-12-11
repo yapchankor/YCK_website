@@ -21,6 +21,12 @@ export const conditionSlugs = [
 
 export type ConditionSlug = typeof conditionSlugs[number];
 
+/** Slugs served under /solutions/* (their /conditions/* URLs redirect there). */
+export const solutionSlugs: readonly ConditionSlug[] = ["sports-injury", "post-surgery-rehab", "chronic-pain"];
+
+/** Slugs served under /conditions/*. */
+export const conditionPageSlugs = conditionSlugs.filter((s) => !solutionSlugs.includes(s));
+
 // Generic mappings if we need to expand metadata beyond translations
 export const conditionsData: Record<ConditionSlug, { iconPath: string }> = {
   "back-pain": { iconPath: "/images/back_spine.png" },

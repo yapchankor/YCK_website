@@ -81,10 +81,10 @@ export function Footer() {
             <div>
               <h4 className="text-label mb-8 text-brand-gold/80">{t("locationsTitle")}</h4>
               <ul className="space-y-4 text-sm font-medium text-white/70">
-                <li><FooterLink href="#">Ampang</FooterLink></li>
-                <li><FooterLink href="#">Old Klang Road</FooterLink></li>
-                <li><FooterLink href="#">Shah Alam</FooterLink></li>
-                <li><FooterLink href="#">Subang Jaya</FooterLink></li>
+                <li><FooterLink href="/locations/ampang">Ampang</FooterLink></li>
+                <li><FooterLink href="/locations/old-klang-road">Old Klang Road</FooterLink></li>
+                <li><FooterLink href="/locations/shah-alam">Shah Alam</FooterLink></li>
+                <li><FooterLink href="/locations/subang-jaya">Subang Jaya</FooterLink></li>
               </ul>
             </div>
             <div>

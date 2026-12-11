@@ -1,8 +1,17 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 86400;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Legal" });
+  const tm = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "/privacy-policy", title: t("privacyPolicy"), description: tm("legalDescription") });
+}
 
 export default async function PrivacyPolicy({
   params,

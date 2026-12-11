@@ -5,11 +5,14 @@ import { Footer } from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { conditionSlugs, conditionsData } from "@/data/conditions";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Conditions We Treat | YAPCHANKOR",
-  description: "Explore the medical conditions we successfully treat using integrating Shaolin-based physiotherapy methods.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Conditions" });
+  return pageMetadata({ locale, path: "/conditions", title: t("title"), description: t("subtitle") });
+}
 
 export const revalidate = 86400;
 
