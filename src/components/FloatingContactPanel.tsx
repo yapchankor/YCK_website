@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { useTranslations } from "next-intl";
 import { X, Phone, Mail } from "lucide-react";
 import { LeadForm } from "./LeadForm";
@@ -9,8 +9,31 @@ const DEFAULT_CALL_NUMBER = "+601137689979";
 
 export function FloatingContactPanel({ whatsappNumber }: { whatsappNumber?: string }) {
   const t = useTranslations("LandingPage.floatingPanel");
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const [showWhatsAppTag, setShowWhatsAppTag] = useState(true);
+
+  // The native modal <dialog> gives us Esc / back-gesture close, focus
+  // containment, an inert page behind it and focus return to the opener.
+  // `closedby="any"` adds click-outside-to-close; Safari lacks it, so we
+  // polyfill only that part (pointer press AND release outside the panel).
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    const onDown = (e: PointerEvent) => { pressedOutside = isOutside(e); };
+    const onUp = (e: PointerEvent) => { if (pressedOutside && isOutside(e)) dialog.close(); };
+    dialog.addEventListener("pointerdown", onDown);
+    dialog.addEventListener("pointerup", onUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onDown);
+      dialog.removeEventListener("pointerup", onUp);
+    };
+  }, []);
 
   // Periodically show the WhatsApp tag
   useEffect(() => {
@@ -30,18 +53,6 @@ export function FloatingContactPanel({ whatsappNumber }: { whatsappNumber?: stri
     }
   }, [showWhatsAppTag]);
 
-  // Prevent body scroll when form is open
-  useEffect(() => {
-    if (isFormOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isFormOpen]);
-
   const callNumber = whatsappNumber ? `+${whatsappNumber.replace(/\+/g, '')}` : DEFAULT_CALL_NUMBER;
 
   return (
@@ -50,7 +61,8 @@ export function FloatingContactPanel({ whatsappNumber }: { whatsappNumber?: stri
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-90 flex flex-col items-end gap-3">
         {/* Contact Us Sidebar Tab */}
         <button
-          onClick={() => setIsFormOpen(true)}
+          type="button"
+          onClick={() => dialogRef.current?.showModal()}
           className="group flex flex-col items-center gap-2 bg-brand-teal hover:bg-brand-teal-deep text-white px-2 py-5 rounded-l-xl shadow-2xl transition-all duration-300 hover:px-3"
           aria-label={t("contactTab")}
         >
@@ -98,41 +110,36 @@ export function FloatingContactPanel({ whatsappNumber }: { whatsappNumber?: stri
         </div>
       )}
 
-      {/* ===== Slide-out Form Overlay ===== */}
-      {isFormOpen && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/50 z-95 animate-in fade-in duration-300"
-            onClick={() => setIsFormOpen(false)}
-          />
+      {/* ===== Slide-out Form Panel (native modal dialog) ===== */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        {...({ closedby: "any" } as Record<string, string>)}
+        className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-full sm:w-120 md:w-135 p-0 bg-brand-bg text-brand-teal-deep shadow-2xl overscroll-contain open:flex open:flex-col backdrop:bg-black/50 backdrop:overflow-hidden backdrop:overscroll-contain"
+      >
+        {/* Panel Header */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-brand-teal/10 bg-white shrink-0">
+          <h1 id={titleId} className="text-xl font-bold text-brand-teal-deep flex items-center gap-3">
+            <span className="w-8 h-8 bg-brand-teal/10 rounded-lg flex items-center justify-center" aria-hidden="true">
+              <Mail className="w-4 h-4 text-brand-teal" />
+            </span>
+            {t("formTitle")}
+          </h1>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="w-10 h-10 rounded-xl bg-brand-bg hover:bg-red-50 flex items-center justify-center transition-colors group"
+            aria-label={t("closeForm")}
+          >
+            <X className="w-5 h-5 text-brand-teal-deep/60 group-hover:text-red-600 transition-colors" aria-hidden="true" />
+          </button>
+        </div>
 
-          {/* Form Panel */}
-          <div className="fixed inset-y-0 right-0 w-full sm:w-120 md:w-135 bg-brand-bg z-100 shadow-2xl animate-in slide-in-from-right duration-500 flex flex-col">
-            {/* Panel Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-brand-teal/10 bg-white shrink-0">
-              <h2 className="text-xl font-bold text-brand-teal-deep flex items-center gap-3">
-                <div className="w-8 h-8 bg-brand-teal/10 rounded-lg flex items-center justify-center">
-                  <Mail className="w-4 h-4 text-brand-teal" />
-                </div>
-                {t("formTitle")}
-              </h2>
-              <button
-                onClick={() => setIsFormOpen(false)}
-                className="w-10 h-10 rounded-xl bg-brand-bg hover:bg-red-50 flex items-center justify-center transition-colors group"
-                aria-label="Close form"
-              >
-                <X className="w-5 h-5 text-brand-teal-deep/40 group-hover:text-red-500 transition-colors" />
-              </button>
-            </div>
-
-            {/* Scrollable Form Content */}
-            <div className="flex-1 overflow-y-auto px-6 py-8">
-              <LeadForm />
-            </div>
-          </div>
-        </>
-      )}
+        {/* Scrollable Form Content */}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-8">
+          <LeadForm />
+        </div>
+      </dialog>
 
       {/* CSS for vertical text */}
       <style jsx>{`

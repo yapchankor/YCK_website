@@ -37,7 +37,11 @@
       "submit": "提交请求",
       "submitting": "处理中...",
       "success": "您的请求已收到。我们的团队将尽快联系您确认预约。",
-      "error": "提交请求时出错。请重试或通过 WhatsApp 联系我们。"
+      "error": "提交请求时出错。请重试或通过 WhatsApp 联系我们。",
+      "sectionContact": "联系资料",
+      "sectionAppointment": "预约详情",
+      "sectionAdditional": "其他信息",
+      "emailPlaceholder": "name@example.com"
     },
     "whatsapp": {
       "title": "更喜欢 WhatsApp？",
@@ -75,7 +79,8 @@
       "contactTab": "预约咨询",
       "formTitle": "联系我们",
       "callTooltip": "立即致电",
-      "whatsappTag": "需要帮助？与我们聊天"
+      "whatsappTag": "需要帮助？与我们聊天",
+      "closeForm": "关闭表格"
     }
   },
   "Hero": {
@@ -138,7 +143,9 @@
     "condition3": "肩周炎",
     "condition4": "坐骨神经痛",
     "condition5": "椎间盘突出",
-    "condition6": "髋关节疼痛"
+    "condition6": "髋关节疼痛",
+    "pause": "暂停轮播",
+    "play": "继续轮播"
   },
   "Differentiation": {
     "title": "源于真实的损伤 — 而非仅仅是理论",

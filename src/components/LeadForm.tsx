@@ -1,19 +1,37 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
 // Update this with your Formspree ID
-const FORMSPREE_ID = "xdaywjpy"; 
+const FORMSPREE_ID = "xdaywjpy";
+
+const inputClass =
+  "w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm";
+const labelClass =
+  "block text-xs font-bold uppercase tracking-wider text-brand-teal-deep/80 mb-1.5 ml-1";
+const sectionHeadingClass =
+  "text-xs font-black uppercase tracking-[0.2em] text-brand-teal mb-4 border-b border-brand-teal/5 pb-2";
+
+/** Local calendar date as YYYY-MM-DD (the value format of <input type="date">). */
+function toIsoDate(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
 export function LeadForm({ className }: { className?: string }) {
   const t = useTranslations("LandingPage.form");
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [hasStarted, setHasStarted] = useState(false);
   const [utmParams, setUtmParams] = useState({ campaign: "", source: "", medium: "" });
+  const [minDate, setMinDate] = useState<string | undefined>(undefined);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  // Unique per instance: landing pages render this form twice (page + slide-out panel).
+  const uid = useId();
+  const id = (name: string) => `${uid}-${name}`;
 
   useEffect(() => {
     try {
@@ -26,7 +44,14 @@ export function LeadForm({ className }: { className?: string }) {
     } catch (e) {
       // Ignore
     }
+    // Set on the client only, so server and client HTML match.
+    setMinDate(toIsoDate(new Date()));
   }, []);
+
+  // Move focus to the confirmation so keyboard and screen-reader users know it worked.
+  useEffect(() => {
+    if (state === "success") successRef.current?.focus();
+  }, [state]);
 
   const handleFormStart = () => {
     if (!hasStarted) {
@@ -45,6 +70,13 @@ export function LeadForm({ className }: { className?: string }) {
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
+
+    // The date picker yields YYYY-MM-DD; keep sending DD/MM/YYYY as before.
+    const preferred = String(data["Preferred Date"] || "");
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(preferred);
+    if (isoMatch) {
+      data["Preferred Date"] = `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+    }
 
     // Add submission date in DD-MM-YYYY format
     const now = new Date();
@@ -74,7 +106,7 @@ export function LeadForm({ className }: { className?: string }) {
         if (typeof window !== 'undefined' && (window as any).fbq) {
           (window as any).fbq('track', 'Lead');
         }
-        
+
         setState("success");
       } else {
         setState("error");
@@ -86,13 +118,15 @@ export function LeadForm({ className }: { className?: string }) {
 
   if (state === "success") {
     return (
-      <div className={cn("bg-white p-8 rounded-2xl shadow-clinical text-center py-20", className)}>
+      <div className={cn("bg-white p-8 rounded-2xl shadow-clinical text-center py-20", className)} role="status">
         <div className="w-16 h-16 bg-brand-teal/10 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg className="w-8 h-8 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-8 h-8 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-2xl font-bold text-brand-teal-deep mb-2">{t("success")}</h3>
+        <h3 ref={successRef} tabIndex={-1} className="text-2xl font-bold text-brand-teal-deep mb-2 focus:outline-none">
+          {t("success")}
+        </h3>
       </div>
     );
   }
@@ -100,16 +134,17 @@ export function LeadForm({ className }: { className?: string }) {
   return (
     <div className={cn("bg-white p-8 rounded-2xl shadow-clinical border border-brand-teal/5", className)}>
       <h3 className="text-2xl font-bold text-brand-teal-deep mb-2">{t("title")}</h3>
-      <p className="text-brand-teal-deep/70 text-sm mb-8">{t("subtitle")}</p>
+      <p className="text-brand-teal-deep/80 text-sm mb-8">{t("subtitle")}</p>
 
-      <form 
-        onSubmit={handleSubmit} 
+      <form
+        onSubmit={handleSubmit}
         onFocus={handleFormStart}
+        aria-describedby={state === "error" ? id("error") : undefined}
         className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5"
       >
-        {/* Anti-spam honeypot */}
-        <input type="text" name="_gotcha" style={{ display: "none" }} />
-        
+        {/* Anti-spam honeypot: hidden from users, keyboard, autofill and screen readers */}
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+
         {/* Internal Tagging */}
         <input type="hidden" name="Lead Source" value="Google Ads" />
         <input type="hidden" name="UTM Campaign" value={utmParams.campaign} />
@@ -118,60 +153,68 @@ export function LeadForm({ className }: { className?: string }) {
 
         {/* Contact Details */}
         <div className="md:col-span-2">
-          <h4 className="text-xs font-black uppercase tracking-[0.2em] text-brand-teal/60 mb-4 border-b border-brand-teal/5 pb-2">Contact Details</h4>
+          <h4 className={sectionHeadingClass}>{t("sectionContact")}</h4>
         </div>
 
         <div>
-          <label htmlFor="name" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("name")} className={labelClass}>
             {t("name")}
           </label>
           <input
             type="text"
-            id="name"
+            id={id("name")}
             name="Full Name"
             required
+            autoComplete="name"
+            enterKeyHint="next"
             placeholder="Michael Chen"
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("email")} className={labelClass}>
             {t("email")}
           </label>
           <input
             type="email"
-            id="email"
+            id={id("email")}
             name="Email"
             required
-            placeholder="michaelykchen627@gmail.com"
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder={t("emailPlaceholder")}
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("phone")} className={labelClass}>
             {t("phone")}
           </label>
           <input
             type="tel"
-            id="phone"
+            id={id("phone")}
             name="Phone"
             required
+            autoComplete="tel"
+            enterKeyHint="next"
             placeholder="+60..."
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="contact_method" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("contact_method")} className={labelClass}>
             {t("contactMethod.label")}
           </label>
           <select
-            id="contact_method"
+            id={id("contact_method")}
             name="Contact Method"
             required
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm appearance-none"
+            className={cn(inputClass, "appearance-none")}
           >
             <option value="whatsapp">{t("contactMethod.whatsapp")}</option>
             <option value="Email">{t("contactMethod.email")}</option>
@@ -181,32 +224,32 @@ export function LeadForm({ className }: { className?: string }) {
 
         {/* Appointment Details */}
         <div className="md:col-span-2 mt-4">
-          <h4 className="text-xs font-black uppercase tracking-[0.2em] text-brand-teal/60 mb-4 border-b border-brand-teal/5 pb-2">Appointment Details</h4>
+          <h4 className={sectionHeadingClass}>{t("sectionAppointment")}</h4>
         </div>
 
         <div>
-          <label htmlFor="preferred_date" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("preferred_date")} className={labelClass}>
             {t("preferredDate")}
           </label>
           <input
-            type="text"
-            id="preferred_date"
+            type="date"
+            id={id("preferred_date")}
             name="Preferred Date"
             required
-            placeholder="DD/MM/YYYY"
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            min={minDate}
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="preferred_time" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("preferred_time")} className={labelClass}>
             {t("preferredTime.label")}
           </label>
           <select
-            id="preferred_time"
+            id={id("preferred_time")}
             name="Preferred Time"
             required
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm appearance-none"
+            className={cn(inputClass, "appearance-none")}
           >
             <option value="morning_session_(9.00_am-12.00_pm)">{t("preferredTime.morning")}</option>
             <option value="early_afternoon_session_(12.00-3.00_pm)">{t("preferredTime.afternoon")}</option>
@@ -215,14 +258,14 @@ export function LeadForm({ className }: { className?: string }) {
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor="branch" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("branch")} className={labelClass}>
             {t("branch.label")}
           </label>
           <select
-            id="branch"
+            id={id("branch")}
             name="Branch"
             required
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm appearance-none"
+            className={cn(inputClass, "appearance-none")}
           >
             <option value="yck_hq_old_klang_road">{t("branch.okr")}</option>
             <option value="yck_ampang">{t("branch.ampang")}</option>
@@ -233,34 +276,36 @@ export function LeadForm({ className }: { className?: string }) {
 
         {/* Additional Info */}
         <div className="md:col-span-2 mt-4">
-          <h4 className="text-xs font-black uppercase tracking-[0.2em] text-brand-teal/60 mb-4 border-b border-brand-teal/5 pb-2">Additional Info</h4>
+          <h4 className={sectionHeadingClass}>{t("sectionAdditional")}</h4>
         </div>
 
         <div>
-          <label htmlFor="physical_issue" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("physical_issue")} className={labelClass}>
             {t("physicalIssue")}
           </label>
           <input
             type="text"
-            id="physical_issue"
+            id={id("physical_issue")}
             name="Physical Issue"
             required
+            enterKeyHint="next"
             placeholder="Shoulder Ache"
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="pain_duration" className="block text-[10px] font-bold uppercase tracking-wider text-brand-teal-deep/60 mb-1.5 ml-1">
+          <label htmlFor={id("pain_duration")} className={labelClass}>
             {t("painDuration")}
           </label>
           <input
             type="text"
-            id="pain_duration"
+            id={id("pain_duration")}
             name="Pain Duration"
             required
+            enterKeyHint="done"
             placeholder="3 months"
-            className="w-full bg-brand-bg/30 border border-brand-teal/10 rounded-xl px-4 py-3.5 text-brand-teal-deep focus:outline-none focus:ring-2 focus:ring-brand-teal/10 focus:border-brand-teal transition-all text-sm"
+            className={inputClass}
           />
         </div>
 
@@ -272,7 +317,7 @@ export function LeadForm({ className }: { className?: string }) {
           >
             {state === "submitting" ? (
               <div className="flex items-center gap-2">
-                <Loader2 className="animate-spin h-4 w-4" />
+                <Loader2 className="animate-spin h-4 w-4" aria-hidden="true" />
                 {t("submitting")}
               </div>
             ) : (
@@ -280,9 +325,10 @@ export function LeadForm({ className }: { className?: string }) {
             )}
           </Button>
 
-          {state === "error" && (
-            <p className="text-red-500 text-[10px] font-bold uppercase text-center mt-4 tracking-widest">{t("error")}</p>
-          )}
+          {/* Always rendered so screen readers announce the message when it appears */}
+          <p id={id("error")} role="alert" className="text-red-700 text-sm font-semibold text-center mt-4 empty:hidden">
+            {state === "error" ? t("error") : ""}
+          </p>
         </div>
       </form>
     </div>

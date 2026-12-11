@@ -37,7 +37,11 @@
       "submit": "Hantar Permintaan",
       "submitting": "Memproses...",
       "success": "Permintaan anda telah diterima. Pasukan kami akan menghubungi anda sebentar lagi untuk mengesahkan janji temu anda.",
-      "error": "Terdapat ralat semasa menghantar permintaan anda. Sila cuba lagi atau hubungi kami melalui WhatsApp."
+      "error": "Terdapat ralat semasa menghantar permintaan anda. Sila cuba lagi atau hubungi kami melalui WhatsApp.",
+      "sectionContact": "Butiran Hubungan",
+      "sectionAppointment": "Butiran Janji Temu",
+      "sectionAdditional": "Maklumat Tambahan",
+      "emailPlaceholder": "nama@contoh.com"
     },
     "whatsapp": {
       "title": "Lebih Suka WhatsApp?",
@@ -75,7 +79,8 @@
       "contactTab": "Tempah Konsultasi",
       "formTitle": "Hubungi Kami",
       "callTooltip": "Hubungi Sekarang",
-      "whatsappTag": "Perlukan bantuan? Sembang dengan kami"
+      "whatsappTag": "Perlukan bantuan? Sembang dengan kami",
+      "closeForm": "Tutup borang"
     }
   },
   "Hero": {
@@ -138,7 +143,9 @@
     "condition3": "Bahu Beku",
     "condition4": "Sakit Saraf Sciatica",
     "condition5": "Slipped Disc",
-    "condition6": "Sakit Pinggul"
+    "condition6": "Sakit Pinggul",
+    "pause": "Jeda senarai keadaan",
+    "play": "Mainkan senarai keadaan"
   },
   "Differentiation": {
     "title": "Berasal daripada Kecederaan Sebenar — Bukan Sekadar Teori",

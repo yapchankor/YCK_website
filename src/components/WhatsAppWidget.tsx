@@ -49,8 +49,8 @@ export function WhatsAppWidget({
       className="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-100 group"
       aria-label="Chat with us on WhatsApp"
     >
-      {/* Pulsing ring behind the button */}
-      <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping group-hover:opacity-60 transition-opacity" />
+      {/* Pulsing ring behind the button (only when the user allows motion) */}
+      <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 motion-safe:animate-ping group-hover:opacity-60 transition-opacity" aria-hidden="true" />
       
       {/* Main button */}
       <div className="relative flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 bg-[#25D366] rounded-full shadow-2xl hover:scale-110 transition-transform duration-300">

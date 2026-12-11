@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations, useLocale } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
+import { Pause, Play } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "./ui/button";
@@ -23,6 +24,13 @@ export function RollingHook({
   const tw = useTranslations("WhatsApp");
   const [index, setIndex] = useState(0);
   const siteSettings = useSiteSettings();
+
+  // WCAG 2.2.2: auto-rotating content must be pausable. Rotation starts paused
+  // for users who prefer reduced motion, and pauses while hovered or focused.
+  const prefersReducedMotion = useReducedMotion();
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const isPaused = userPaused ?? !!prefersReducedMotion;
 
   const conditions = [
     t("condition1"),
@@ -61,11 +69,12 @@ export function RollingHook({
   };
 
   useEffect(() => {
+    if (isPaused || isInteracting) return;
     const timer = setInterval(() => {
       setIndex((prev: number) => (prev + 1) % conditions.length);
     }, 3000); // 3 seconds per condition
     return () => clearInterval(timer);
-  }, [conditions.length]);
+  }, [conditions.length, isPaused, isInteracting]);
 
   const currentSlug = conditionSlugs[index];
   const locale = useLocale() as 'en' | 'ms' | 'zh';
@@ -105,7 +114,13 @@ export function RollingHook({
           </h2>
 
           {/* Rotating Condition */}
-          <div className="h-24 lg:h-40 flex items-center justify-center overflow-hidden relative mb-4">
+          <div
+            className="h-24 lg:h-40 flex items-center justify-center overflow-hidden relative mb-2"
+            onMouseEnter={() => setIsInteracting(true)}
+            onMouseLeave={() => setIsInteracting(false)}
+            onFocus={() => setIsInteracting(true)}
+            onBlur={() => setIsInteracting(false)}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={index}
@@ -123,6 +138,15 @@ export function RollingHook({
               </motion.div>
             </AnimatePresence>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setUserPaused(!isPaused)}
+            aria-label={isPaused ? t("play") : t("pause")}
+            className="mb-4 inline-flex items-center justify-center w-9 h-9 rounded-full text-brand-teal/50 hover:text-brand-teal hover:bg-brand-teal/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal transition-colors"
+          >
+            {isPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+          </button>
 
           {/* Subtext */}
           <div className="mb-12 max-w-4xl mx-auto space-y-8">

@@ -59,7 +59,9 @@
     "condition3": "frozen shoulder",
     "condition4": "sciatica",
     "condition5": "slipped disc",
-    "condition6": "hip pain"
+    "condition6": "hip pain",
+    "pause": "Pause rotating conditions",
+    "play": "Play rotating conditions"
   },
   "Differentiation": {
     "title": "Built from Real Injuries — Not Just Theory",
@@ -615,7 +617,11 @@
       "submit": "Submit Request",
       "submitting": "Processing...",
       "success": "Your request has been received. Our team will contact you shortly to confirm your appointment.",
-      "error": "There was an error submitting your request. Please try again or contact us via WhatsApp."
+      "error": "There was an error submitting your request. Please try again or contact us via WhatsApp.",
+      "sectionContact": "Contact Details",
+      "sectionAppointment": "Appointment Details",
+      "sectionAdditional": "Additional Info",
+      "emailPlaceholder": "name@example.com"
     },
     "whatsapp": {
       "title": "Prefer WhatsApp?",
@@ -653,7 +659,8 @@
       "contactTab": "Book Consult",
       "formTitle": "Contact Us",
       "callTooltip": "Call Us Now",
-      "whatsappTag": "Need Help? Chat with us"
+      "whatsappTag": "Need Help? Chat with us",
+      "closeForm": "Close form"
     }
   }
 }

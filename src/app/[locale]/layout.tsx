@@ -13,6 +13,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { routing } from "@/i18n/routing";
 
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const bandaRegular = localFont({
   src: "../fonts/Banda.ttf",
@@ -201,11 +202,13 @@ export default async function RootLayout({
         />
         <SiteSettingsProvider settings={siteSettings}>
           <NextIntlClientProvider messages={messages} locale={locale}>
-            {children}
-            <WhatsAppWidget 
-              isGlobal={true} 
-              customMessage={siteSettings?.websiteWhatsappMessages?.localizedDefaultMessage} 
-            />
+            <MotionProvider>
+              {children}
+              <WhatsAppWidget
+                isGlobal={true}
+                customMessage={siteSettings?.websiteWhatsappMessages?.localizedDefaultMessage}
+              />
+            </MotionProvider>
           </NextIntlClientProvider>
         </SiteSettingsProvider>
         <ContactTracker />
