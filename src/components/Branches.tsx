@@ -3,11 +3,12 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { Button } from "./ui/button";
 import { MapPin, Phone, Clock, ArrowRight } from "lucide-react";
-import Script from "next/script";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { getWebsiteImages } from "@/lib/sanity-queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { BRANCH_SLUGS, type BranchId } from "@/lib/site";
+import { branchSchema } from "@/lib/branch-schema";
+import { jsonLd } from "@/lib/seo";
 
 export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = {}) {
   const t = await getTranslations("Branches");
@@ -23,8 +24,7 @@ export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = 
       hours: t("ampang.hoursLines"),
       wazeUrl: t("ampang.wazeUrl"),
       googleMapsUrl: t("ampang.googleMapsUrl"),
-      image: websiteImages?.ampangImage ? urlForImage(websiteImages.ampangImage)?.url() : "/images/ampang_new.webp",
-      geo: { lat: 3.1467, lng: 101.7660 }
+      image: websiteImages?.ampangImage ? urlForImage(websiteImages.ampangImage)?.url() : "/images/ampang_new.webp"
     },
     { 
       id: "okr", 
@@ -34,8 +34,7 @@ export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = 
       hours: t("okr.hoursLines"),
       wazeUrl: t("okr.wazeUrl"),
       googleMapsUrl: t("okr.googleMapsUrl"),
-      image: websiteImages?.okrImage ? urlForImage(websiteImages.okrImage)?.url() : "/images/OKR YCK  Interior.webp",
-      geo: { lat: 3.0983, lng: 101.6735 }
+      image: websiteImages?.okrImage ? urlForImage(websiteImages.okrImage)?.url() : "/images/OKR YCK  Interior.webp"
     },
     { 
       id: "shahAlam", 
@@ -45,8 +44,7 @@ export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = 
       hours: t("shahAlam.hoursLines"),
       wazeUrl: t("shahAlam.wazeUrl"),
       googleMapsUrl: t("shahAlam.googleMapsUrl"),
-      image: websiteImages?.shahAlamImage ? urlForImage(websiteImages.shahAlamImage)?.url() : "/images/shah-alam_new.webp",
-      geo: { lat: 3.0816, lng: 101.5401 }
+      image: websiteImages?.shahAlamImage ? urlForImage(websiteImages.shahAlamImage)?.url() : "/images/shah-alam_new.webp"
     },
     { 
       id: "subangJaya", 
@@ -56,46 +54,28 @@ export async function Branches({ hideLinks = false }: { hideLinks?: boolean } = 
       hours: t("subangJaya.hoursLines"),
       wazeUrl: t("subangJaya.wazeUrl"),
       googleMapsUrl: t("subangJaya.googleMapsUrl"),
-      image: websiteImages?.subangImage ? urlForImage(websiteImages.subangImage)?.url() : "/images/subang_new.webp",
-      geo: { lat: 3.0778, lng: 101.5886 }
+      image: websiteImages?.subangImage ? urlForImage(websiteImages.subangImage)?.url() : "/images/subang_new.webp"
     },
   ];
 
-  const schemas = branches.map(branch => ({
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    "name": `YAPCHANKOR ${branch.name}`,
-    "image": `https://yapchankor.com${branch.image}`,
-    "@id": `https://yapchankor.com/${locale}/locations/${branch.id}`,
-    "url": `https://yapchankor.com/${locale}/locations/${branch.id}`,
-    "telephone": branch.phone,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": branch.address,
-      "addressLocality": branch.name,
-      "addressCountry": "MY"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": branch.geo.lat,
-      "longitude": branch.geo.lng
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": branch.id === 'okr' ? "20:00" : "17:00"
-    }
-  }));
+  // Plain <script> (not next/script) so the JSON-LD is in the server HTML.
+  const schemas = branches.map((branch) =>
+    branchSchema({
+      id: branch.id as BranchId,
+      locale,
+      name: branch.name,
+      streetAddress: branch.address,
+      image: branch.image,
+    })
+  );
 
   return (
     <section id="branches" className="bg-brand-teal-deep py-16 lg:py-24 text-white overflow-hidden relative">
       {schemas.map((schema, idx) => (
-        <Script
+        <script
           key={`schema-${branches[idx].id}`}
-          id={`ld-json-${branches[idx].id}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={jsonLd(schema)}
         />
       ))}
       <div className="container mx-auto px-6">

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/routing";
 import { CheckCircle2, ArrowRight, ShieldCheck, Microscope, Activity } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLd as toJsonLd } from "@/lib/seo";
 
 export default function MethodPage() {
   const t = useTranslations("MethodPage");
@@ -56,7 +57,7 @@ export default function MethodPage() {
     <div className="min-h-screen flex flex-col bg-brand-bg">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={toJsonLd(jsonLd)}
       />
       <Header />
       
@@ -275,6 +276,7 @@ export default function MethodPage() {
                     <div className="relative aspect-3/4 rounded-[2.5rem] overflow-hidden shadow-2xl group border-8 border-white">
                       <Image 
                         src="/images/about-history.webp" 
+                        sizes="(min-width: 1024px) 40vw, 100vw"
                         className="object-cover transition-transform duration-1000 group-hover:scale-105"
                         fill
                         alt="Our Heritage"

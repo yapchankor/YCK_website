@@ -71,6 +71,7 @@ export default async function SciencePage({
                    <div className="absolute inset-0 bg-brand-bg rounded-3xl -rotate-3" />
                    <Image 
                     src="/images/heritage.png" 
+                    sizes="(min-width: 768px) 384px, 100vw"
                     alt="Clinical Heritage" 
                     fill 
                     className="object-cover rounded-3xl shadow-clinical rotate-3 transition-transform hover:rotate-0 duration-500" 

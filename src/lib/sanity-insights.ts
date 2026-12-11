@@ -12,6 +12,7 @@ export interface Insight {
   content: string | PortableTextBlock[] | null;
   snippet: string;
   imageUrl: string;
+  author?: string;
 }
 
 interface SanityArticle {
@@ -20,6 +21,7 @@ interface SanityArticle {
   pubDate: string;
   snippet: string;
   coverImage?: unknown;
+  author?: string;
   content: PortableTextBlock[] | null;
 }
 
@@ -31,6 +33,7 @@ const getSanityArticles = unstable_cache(
       "slug": slug.current,
       "pubDate": publishedAt,
       "snippet": subtitle,
+      author,
       coverImage,
       content
     }`;
@@ -49,6 +52,7 @@ const getSanityArticleBySlug = async (slug: string) => {
         "slug": slug.current,
         "pubDate": publishedAt,
         "snippet": subtitle,
+        author,
         coverImage,
         content
       }`;
@@ -70,7 +74,8 @@ async function getInsightsUncached(): Promise<Insight[]> {
     pubDate: article.pubDate,
     snippet: article.snippet,
     imageUrl: article.coverImage ? urlForImage(article.coverImage).url() : '/images/yck_home_hero.webp',
-    content: article.content
+    content: article.content,
+    author: article.author
   }));
 
   insights.sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
@@ -96,7 +101,8 @@ async function getInsightBySlugUncached(slug: string): Promise<Insight | null> {
       pubDate: sanityArticle.pubDate,
       snippet: sanityArticle.snippet,
       imageUrl: sanityArticle.coverImage ? urlForImage(sanityArticle.coverImage).url() : '/images/yck_home_hero.webp',
-      content: sanityArticle.content
+      content: sanityArticle.content,
+      author: sanityArticle.author
     };
   }
 

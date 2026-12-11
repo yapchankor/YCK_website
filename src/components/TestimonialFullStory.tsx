@@ -5,13 +5,18 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import Image from "next/image";
+import { cleanTestimonialList } from "@/lib/testimonial-text";
 
 interface TestimonialFullStoryProps {
   testimonial: SanityTestimonial;
 }
 
 export function TestimonialFullStory({ testimonial }: TestimonialFullStoryProps) {
-  const { details, before, treatment, outcome, patientWords, relatedConditions, imageUrl, title } = testimonial;
+  const { details, patientWords, relatedConditions, imageUrl, title } = testimonial;
+  const before = cleanTestimonialList(testimonial.before);
+  const treatment = cleanTestimonialList(testimonial.treatment);
+  const outcome = cleanTestimonialList(testimonial.outcome);
 
   const tHero = useTranslations("Hero");
   const tw = useTranslations("WhatsApp");
@@ -23,8 +28,8 @@ export function TestimonialFullStory({ testimonial }: TestimonialFullStoryProps)
       <div className="flex flex-col md:flex-row gap-12 items-start">
         {imageUrl && (
           <div className="w-full md:w-1/3 shrink-0">
-            <div className="aspect-square rounded-[3rem] overflow-hidden border-8 border-white shadow-clinical">
-              <img src={imageUrl} alt={title} className="w-full h-full object-cover" />
+            <div className="relative aspect-square rounded-[3rem] overflow-hidden border-8 border-white shadow-clinical">
+              <Image src={imageUrl} alt={title} fill sizes="(min-width: 768px) 300px, 100vw" className="object-cover" />
             </div>
           </div>
         )}

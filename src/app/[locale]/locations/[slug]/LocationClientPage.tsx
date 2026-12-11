@@ -10,6 +10,7 @@ import { Link } from "@/i18n/routing";
 import { motion } from "framer-motion";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { SanityPhysio } from "@/lib/sanity-queries";
+import { stripQuotes } from "@/lib/testimonial-text";
 
 // Clinician data is now entirely managed via Sanity CMS
 
@@ -196,7 +197,7 @@ export default function LocationClientPage({ branchId, sanityPhysios = [] }: { b
                         <p className="text-label text-xs text-brand-gold">{physio.title}</p>
                       </div>
                       <p className="text-body text-brand-teal-deep/70 italic mb-8 grow">
-                        &quot;{physio.bio}&quot;
+                        &ldquo;{stripQuotes(physio.bio)}&rdquo;
                       </p>
                       <Button asChild className="w-full bg-black hover:bg-brand-teal-deep text-white h-12 rounded-xl text-label text-[10px] shadow-xl transition-all">
                         <a href={getWhatsAppUrl(tw("clinicianMessage", { name: physio.name, branch: branchName }))} target="_blank" rel="noopener noreferrer">

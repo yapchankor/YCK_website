@@ -60,7 +60,25 @@ const nextConfig: NextConfig = {
       { source: '/locations/shahAlam', destination: '/en/locations/shah-alam', permanent: true },
       { source: '/locations/subangJaya', destination: '/en/locations/subang-jaya', permanent: true },
     ];
-  }
+  },
+  // Light security headers. No nonce-based CSP: per-request nonces would force
+  // every page to render dynamically and lose static/ISR caching.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+      {
+        // Everything except the embedded Sanity Studio (/<locale>/admin).
+        source: '/((?!(?:en|ms|zh)/admin).*)',
+        headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

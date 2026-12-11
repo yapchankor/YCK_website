@@ -15,6 +15,7 @@ export function LandingHero() {
       <div className="absolute inset-0 z-0">
         <Image 
           src="/images/yck_home_hero.webp" 
+          sizes="100vw"
           alt="Clinical treatment"
           fill
           priority
@@ -31,6 +32,7 @@ export function LandingHero() {
             <div className="mb-10 rounded-3xl overflow-hidden shadow-clinical border border-brand-teal/5 relative aspect-2/1 max-w-3xl">
               <Image 
                 src="/images/yck-about.webp" 
+                sizes="(min-width: 1024px) 768px, 100vw"
                 alt="YAPCHANKOR Clinical Heritage"
                 fill
                 className="object-contain"

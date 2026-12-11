@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import { jsonLd as toJsonLd } from "@/lib/seo";
 
 export function FAQ() {
   const t = useTranslations("FAQ");
@@ -33,7 +34,7 @@ export function FAQ() {
     <section id="faq" className="bg-brand-bg py-16 lg:py-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={toJsonLd(jsonLd)}
       />
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">

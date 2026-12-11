@@ -11,6 +11,7 @@ import { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
 import { jsonLd, pageMetadata, stripBrandSuffix } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { ORGANIZATION_ID } from "@/lib/branch-schema";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -49,6 +50,13 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
+  // Authors default to the clinic itself ("YCK Pain Treatment Centre"); link
+  // those to the root organisation, otherwise treat the name as a person.
+  const isClinicAuthor = !insight.author || /(yck|yapchankor|centre|center|clinic)/i.test(insight.author);
+  const author = isClinicAuthor
+    ? { "@id": ORGANIZATION_ID }
+    : { "@type": "Person", "name": insight.author };
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -56,8 +64,11 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
     "description": insight.snippet,
     "url": `${SITE_URL}/en/insights/${insight.slug}`,
     "datePublished": insight.pubDate,
+    "image": insight.imageUrl.startsWith("http") ? insight.imageUrl : `${SITE_URL}${insight.imageUrl}`,
+    "author": author,
     "publisher": {
       "@type": "MedicalClinic",
+      "@id": ORGANIZATION_ID,
       "name": "YAPCHANKOR Pain Treatment Centre",
       "logo": {
         "@type": "ImageObject",
@@ -88,6 +99,12 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
               <div className="text-label text-brand-gold/80 mb-6 gap-2 flex items-center">
                  <Calendar size={14} />
                  {new Date(insight.pubDate).toLocaleDateString(safeLocale, { year: 'numeric', month: 'long', day: 'numeric' })}
+                 {insight.author && (
+                   <>
+                     <span aria-hidden="true">·</span>
+                     <span itemProp="author">{insight.author}</span>
+                   </>
+                 )}
               </div>
               <h1 className="text-h2 text-white mb-8 drop-shadow-lg text-left" itemProp="headline">
                 {insight.title}

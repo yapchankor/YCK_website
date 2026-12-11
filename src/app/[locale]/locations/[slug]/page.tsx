@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getPhysiotherapists } from "@/lib/sanity-queries";
 import { BRANCH_ID_BY_SLUG, BRANCH_SLUGS, LOCALES } from "@/lib/site";
+import { branchSchema } from "@/lib/branch-schema";
+import { jsonLd } from "@/lib/seo";
 import LocationClientPage from "./LocationClientPage";
 
 export const revalidate = 86400;
@@ -16,13 +19,27 @@ export function generateStaticParams() {
 export default async function LocationPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const branchId = BRANCH_ID_BY_SLUG[slug];
   if (!branchId) notFound();
 
-  const sanityPhysios = await getPhysiotherapists();
+  const [sanityPhysios, t] = await Promise.all([
+    getPhysiotherapists(),
+    getTranslations({ locale, namespace: "Branches" }),
+  ]);
+  const schema = branchSchema({
+    id: branchId,
+    locale,
+    name: t(`${branchId}.name`),
+    streetAddress: t(`${branchId}.address`),
+  });
 
-  return <LocationClientPage branchId={branchId} sanityPhysios={sanityPhysios} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
+      <LocationClientPage branchId={branchId} sanityPhysios={sanityPhysios} />
+    </>
+  );
 }

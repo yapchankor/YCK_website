@@ -9,6 +9,7 @@ import { ArrowLeft } from "lucide-react";
 import { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { pageMetadata, stripBrandSuffix } from "@/lib/seo";
+import { cleanTestimonialText, stripQuotes } from "@/lib/testimonial-text";
 
 export const revalidate = 86400;
 
@@ -36,7 +37,7 @@ export async function generateMetadata({
     locale,
     path: `/testimonials/${slug}`,
     title: stripBrandSuffix(testimonial.title),
-    description: testimonial.summary || testimonial.quote || `Recovery story for ${testimonial.details?.conditionTag || 'condition'}.`,
+    description: cleanTestimonialText(testimonial.summary) || stripQuotes(testimonial.quote) || `Recovery story for ${testimonial.details?.conditionTag || 'condition'}.`,
     englishOnly: true,
   });
 }
@@ -84,7 +85,7 @@ export default async function TestimonialPage({
               
               {testimonial.quote && (
                 <p className="text-xl lg:text-3xl text-brand-gold font-bold italic max-w-3xl mx-auto">
-                  &quot;{testimonial.quote}&quot;
+                  &ldquo;{stripQuotes(testimonial.quote)}&rdquo;
                 </p>
               )}
             </div>

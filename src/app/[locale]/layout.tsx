@@ -11,7 +11,8 @@ import Script from "next/script";
 import { Analytics } from '@vercel/analytics/next';
 
 import { routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/site";
+import { BRANCH_SLUGS, SITE_URL, type BranchId } from "@/lib/site";
+import { ORGANIZATION_ID, branchSchemaId } from "@/lib/branch-schema";
 import { jsonLd } from "@/lib/seo";
 
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
@@ -111,13 +112,15 @@ export default async function RootLayout({
   const medicalClinicJsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
+    "@id": ORGANIZATION_ID,
     "name": "YAPCHANKOR Pain Treatment Centre",
     "url": SITE_URL,
+    "logo": `${SITE_URL}/images/logo/main_logo.webp`,
+    "department": (Object.keys(BRANCH_SLUGS) as BranchId[]).map((id) => ({ "@id": branchSchemaId(id) })),
     "description": "Specialists in chronic pain resolution using Shaolin-based physiotherapy and proprietary clinical formulations since 1979.",
     "medicalSpecialty": [
-      "Physiotherapy",
-      "Musculoskeletal",
-      "Pain Management"
+      "PhysicalTherapy",
+      "Musculoskeletal"
     ],
     "availableService": [
       { "@type": "MedicalTherapy", "name": "Shaolin Physiotherapy" },

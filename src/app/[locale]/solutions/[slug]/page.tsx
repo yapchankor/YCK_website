@@ -14,6 +14,7 @@ import { ConditionTestimonials } from "@/components/ConditionTestimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedConditions } from "@/components/RelatedConditions";
 import { pageMetadata } from "@/lib/seo";
+import { jsonLd as toJsonLd } from "@/lib/seo";
 
 const SOLUTION_SLUGS = ["sports-injury", "post-surgery-rehab", "chronic-pain"];
 
@@ -99,7 +100,7 @@ export default async function SolutionDetail({
     <div className="min-h-screen flex flex-col bg-brand-bg">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={toJsonLd(structuredData)}
       />
       <Header />
       
@@ -114,6 +115,7 @@ export default async function SolutionDetail({
                 <div className="w-5 h-5 relative">
                   <Image 
                     src={conditionsData[slug as ConditionSlug].iconPath} 
+                    sizes="20px"
                     alt="" 
                     fill 
                     className="object-contain brightness-0 invert" 

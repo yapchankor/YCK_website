@@ -76,6 +76,7 @@ export function LandingLocations({ customMessage, customNumber }: { customMessag
               <div className="h-48 overflow-hidden relative shrink-0">
                 <Image 
                   src={branch.image} 
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                   alt={branch.name} 
                   fill 
                   className="object-cover transition-transform duration-700 group-hover:scale-110" 

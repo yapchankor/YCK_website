@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
+import { jsonLd as toJsonLd } from "@/lib/seo";
 
 export function ScientificProof({ hideLinks = false }: { hideLinks?: boolean } = {}) {
   const t = useTranslations("ScientificProof");
@@ -38,7 +39,7 @@ export function ScientificProof({ hideLinks = false }: { hideLinks?: boolean } =
     <section className="bg-white py-16 lg:py-32 relative overflow-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={toJsonLd(jsonLd)}
       />
       <div className="container mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">

@@ -14,6 +14,7 @@ import { ConditionTestimonials } from "@/components/ConditionTestimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RelatedConditions } from "@/components/RelatedConditions";
 import { pageMetadata } from "@/lib/seo";
+import { jsonLd as toJsonLd } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -97,7 +98,7 @@ export default async function ConditionDetail({
     <div className="min-h-screen flex flex-col bg-brand-bg">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={toJsonLd(structuredData)}
       />
       <Header />
       
@@ -112,6 +113,7 @@ export default async function ConditionDetail({
                 <div className="w-5 h-5 relative">
                   <Image 
                     src={conditionsData[slug as ConditionSlug].iconPath} 
+                    sizes="20px"
                     alt="" 
                     fill 
                     className="object-contain brightness-0 invert" 

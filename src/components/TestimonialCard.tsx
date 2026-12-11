@@ -8,6 +8,8 @@ import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import type { Testimonial } from "@/data/testimonials";
 import type { SanityTestimonial } from "@/lib/sanity-testimonials";
+import Image from "next/image";
+import { cleanTestimonialList, cleanTestimonialText, stripQuotes } from "@/lib/testimonial-text";
 
 const SOLUTION_SLUGS = ["sports-injury", "post-surgery-rehab", "chronic-pain"];
 
@@ -21,10 +23,10 @@ export function TestimonialCard({ testimonial, className, isHero = false }: Test
   const t = useTranslations("Testimonials");
   const [isExpanded, setIsExpanded] = useState(false);
   const isSanity = '_id' in testimonial;
-  const content = isSanity ? (typeof testimonial.patientWords === 'string' ? testimonial.patientWords : testimonial.summary || '') : testimonial.content;
-  const outcomes = isSanity ? (testimonial.outcome || []) : [];
-  const quote = isSanity ? testimonial.quote : '';
-  const summary = isSanity ? (testimonial.summary || '') : content;
+  const content = cleanTestimonialText(isSanity ? (typeof testimonial.patientWords === 'string' ? testimonial.patientWords : testimonial.summary || '') : testimonial.content);
+  const outcomes = isSanity ? cleanTestimonialList(testimonial.outcome) : [];
+  const quote = isSanity ? stripQuotes(testimonial.quote) : '';
+  const summary = isSanity ? cleanTestimonialText(testimonial.summary) : content;
 
   // For legacy cards, truncate long content
   const shouldTruncate = !isSanity && content.length > 300;
@@ -57,12 +59,14 @@ export function TestimonialCard({ testimonial, className, isHero = false }: Test
     >
       {/* Icon Area */}
       <div className="pt-8 pb-4 flex justify-center">
-        <div className="w-16 h-16 rounded-full bg-brand-teal/5 border-2 border-brand-gold/20 flex items-center justify-center overflow-hidden">
+        <div className="relative w-16 h-16 rounded-full bg-brand-teal/5 border-2 border-brand-gold/20 flex items-center justify-center overflow-hidden">
           {testimonial.imageUrl ? (
-            <img 
-              src={testimonial.imageUrl} 
-              alt={isSanity ? testimonial.title : testimonial.title} 
-              className="w-full h-full object-cover"
+            <Image
+              src={testimonial.imageUrl}
+              alt={testimonial.title}
+              fill
+              sizes="64px"
+              className="object-cover"
             />
           ) : (
             <svg className="w-8 h-8 text-brand-teal/40" fill="currentColor" viewBox="0 0 24 24">

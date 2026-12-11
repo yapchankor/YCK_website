@@ -50,23 +50,6 @@ export function RollingHook({
     "hip-pain"              // condition6 (hip pain)
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MedicalOrganization",
-    "name": "YAPCHANKOR Physiotherapy & Hub",
-    "medicalSpecialty": ["Physiotherapy", "TraditionalChineseMedicine"],
-    "knowsAbout": conditions.map(condition => ({
-      "@type": "MedicalCondition",
-      "name": condition,
-      "associatedAnatomy": {
-        "@type": "AnatomicalStructure",
-        "name": condition.includes("back") ? "Spine" : 
-              condition.includes("knee") ? "Knee" : 
-              condition.includes("shoulder") ? "Shoulder" : 
-              condition.includes("hip") ? "Hip" : "Musculoskeletal System"
-      }
-    }))
-  };
 
   useEffect(() => {
     if (isPaused || isInteracting) return;
@@ -102,10 +85,6 @@ export function RollingHook({
 
   return (
     <section className="bg-brand-bg py-16 lg:py-24 border-y border-brand-teal/5 relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <div className="container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto">
           {/* Static Heading */}

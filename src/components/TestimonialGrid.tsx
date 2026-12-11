@@ -8,6 +8,7 @@ import { TestimonialCard } from "./TestimonialCard";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import type { SanityTestimonial } from "@/lib/sanity-testimonials";
+import Image from "next/image";
 
 const CATEGORY_IDS = [
   "all",
@@ -165,9 +166,11 @@ export function TestimonialGrid({
               {(t.raw("bridgeItems") as string[]).map((item, i) => (
                 <div key={i} className="flex items-start space-x-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
                   <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                    <img 
-                      src="/images/Untitled_design-removebg-preview.webp" 
-                      alt="Icon" 
+                    <Image
+                      src="/images/Untitled_design-removebg-preview.webp"
+                      alt=""
+                      width={48}
+                      height={48}
                       className="w-full h-full object-contain"
                     />
                   </div>
