@@ -120,8 +120,22 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-[11px] font-medium text-white/60 tracking-wide">
-            {t("copyright")}
+          <div className="text-[11px] font-medium text-white/60 tracking-wide text-center md:text-left space-y-2">
+            <p>{t("copyright")}</p>
+            <p>
+              {t.rich("credit", {
+                link: (chunks) => (
+                  <a
+                    href="https://autoflow-solutions.com/case-studies/yap-chan-kor"
+                    target="_blank"
+                    rel="noopener"
+                    className="underline underline-offset-2 hover:text-brand-gold transition-colors"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
           </div>
           <div className="flex space-x-10 text-[11px] font-medium text-white/60 tracking-wide">
             <FooterLink href="/privacy-policy">{tLegal("privacyPolicy")}</FooterLink>
